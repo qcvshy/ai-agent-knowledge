@@ -19,7 +19,18 @@ Bài viết là bản ghi lại talk của tác giả tại O'Reilly AI CodeCon 
 
 ## 2. Ý chính
 
-**8 level của AI-assisted coding (theo Steve Yegge).** Hầu hết developer kẹt ở Level 3-4; tầng orchestration bắt đầu ở Level 6 và đòi hỏi bộ kỹ năng khác hẳn thứ đã đưa bạn tới Level 5. Talk này bao phủ level 5-8.
+**8 level của AI-assisted coding (theo Steve Yegge).** Hầu hết developer kẹt ở Level 3-4; tầng orchestration bắt đầu ở Level 6 và đòi hỏi bộ kỹ năng khác hẳn thứ đã đưa bạn tới Level 5. Talk này bao phủ level 5-8. Chi tiết từng level theo hình trong bài gốc (trục tăng dần là AI autonomy + trust):
+- **L1 No AI** — workflow dev truyền thống, không dùng AI tooling (kỷ nguyên IDE).
+- **L2 Agent in IDE, permissions on** — approve từng file change, kiểm soát thủ công hoàn toàn.
+- **L3 YOLO mode** — agent chạy tự do trong IDE, trust tăng dần.
+- **L4 Diffs fade, conversation leads** — ngừng review từng diff, theo dõi agent đang làm gì và tập trung hướng dẫn nó.
+- **L5 Agent-first, IDE later** — làm việc trong conversation với agent, IDE chỉ là nơi xem code sau đó (kỷ nguyên agent-first).
+- **L6 Agent multiplexing** — chán chờ thì mở thêm agent nữa, rồi thêm nữa; nhảy qua lại giữa các stream, không dừng được.
+- **L7 10+ agents, managed by hand** — "Oh gosh, I've made a mess." — context sai gửi cho agent sai; bắt đầu tự hỏi "What if Claude Code could run Claude Code?"
+- **L8 Build your own orchestrator** — tự viết coordination layer, spawn, routing và quản lý agent bằng code (kỷ nguyên orchestration).
+
+![8 level của AI-assisted coding theo Steve Yegge — từ L1 No AI tới L8 Build your own orchestrator](assets/the-code-agent-orchestra/img01.jpg)
+*Hình gốc từ bài viết của Addy Osmani.*
 
 **Chuyển đổi conductor → orchestrator.** Conductor model: một agent, đồng bộ, context window của bạn là trần cứng; tool tiêu biểu là Claude Code CLI và Cursor in-editor agent mode. Orchestrator model: nhiều agent, mỗi agent có context window riêng, làm việc bất đồng bộ trong khi bạn plan và check-in định kỳ; tool tiêu biểu là Agent Teams, Conductor, Codex, Copilot Coding Agent. Giống như quản lý team thật, giờ bạn cần kỹ năng khác: spec rõ ràng, work decomposition, output verification thay vì tự viết code.
 

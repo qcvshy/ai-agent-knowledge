@@ -21,13 +21,46 @@ Hai năm trước tác giả từng khuyên "review từng dòng code AI tạo r
 
 **Lập trường mới của tác giả (thay cho lời khuyên 2 năm trước).** Không cần đọc hết code. Mọi thay đổi vẫn cần *một mức review nào đó* và vẫn cần một người **sở hữu quyết định** ship nó. Điều thay đổi: đọc kỹ từng dòng không còn là cách duy nhất — hay luôn là cách tốt nhất — để review. Một số thay đổi có thể chủ yếu do agent review, hoặc human/agent kết hợp khi nhạy cảm. Tác giả xuất phát từ hai bài đăng cùng tuần: Thorsten Ball liệt kê 16 điều tin về tương lai phát triển phần mềm, điều đầu tiên là "code review will die" (tác giả đồng ý về hướng đi nhưng diễn đạt khác: đọc từng dòng sẽ biến mất ở nhiều code; review — nghĩa là có người quyết định cái gì được ship và chịu trách nhiệm — thì không); và một engineer mới vào làm 2 tuần ở một công ty lớn viết về việc cả ngày chỉ bấm enter trên code không ai đọc (hơn 8 triệu người xem). Hai bài không mâu thuẫn: một mô tả đích đến, một mô tả điều xảy ra khi công ty lao tới đích mà không xây đường.
 
+![Tweet của voxium về team chỉ bấm enter trên code không ai đọc](assets/the-code-nobody-reads/img03.png)
+*Hình gốc từ bài viết của Addy Osmani.*
+
+**Danh sách đầy đủ 16 điều của Thorsten Ball (hình trong bài gốc, bài đăng ngày 19/09/2026).** Phần chữ của bài chỉ bàn vài điều; toàn bộ danh sách như sau:
+1. **Code review will die** — con người sẽ không còn tìm ra bug trong code do model tạo ra trong thời gian hợp lý; chỉ review system và composition, không qua PR, không đọc từng dòng.
+2. **Unit tests might die too** — model viết 900 dòng Arduino C, compile không một lỗi, chạy hoàn hảo trên thiết bị; 900 dòng sau này sẽ chẳng là gì.
+3. **The craft of writing code will disappear** — vẫn còn thợ đóng giày Ý, nhưng hãy nhìn xuống chân mình.
+4. **The craft of building software will be more important than ever** — biết giải quyết business problem bằng software, học từ software khác (làm sao, vì sao, vì sao không), khi nào và làm sao ship, lấy feedback — đó mới là game mới.
+5. **Most bugs won't be "coding" bugs** — mà là bug "you asked for the wrong thing".
+6. **Open source in its current form doesn't make sense anymore** — "Given enough eyeballs, all bugs are shallow" vẫn đúng, nhưng giờ có artificial eyeballs.
+7. **Performance critical contributions by humans will stay an edge case** — 99% software không quan trọng thuật toán nhanh hơn hay cấu trúc dữ liệu tốt hơn (không khách hàng, không user); khi quan trọng thì model sửa được.
+8. **The terminal is dead** — shell, text editor, CLI tool sẽ không còn được con người dùng; biết command line flag sẽ arcane như viết Perl one-liner.
+9. **Tokens are the new computing paradigm** — mọi thứ sẽ được làm lại trên token; 80 năm máy tính deterministic khiến ta nhầm "how computers have worked" với "how computers must work"; kỷ nguyên post-binary.
+10. **The triad of PM/Design/Eng will disappear** — Agile, SCRUM chết; "engineer" kiểu "meat proxy" đưa ticket cho agent rồi báo cáo lại sẽ không còn giá trị.
+11. **The difference between software engineering at large corporations and small ones will increase** — startup bắt chước practice của Google sẽ càng trông lố bịch, vì giờ build nhanh hơn nhiều với ít constraint hơn.
+12. **There's no proof that "good code" will matter in the future** — "good code" chủ yếu là dễ/rẻ/hiệu quả cho con người làm việc cùng, nhưng con người sẽ không sửa đa số code nữa.
+13. **Some people will be priced out of producing software** — như chỉ một số người mua nổi personal computer thập niên 80–90; vài năm tới, không đủ token thì chơi ở giải hạng hai.
+14. **It's questionable whether cheaper models will be used** — token sẽ ở khắp nơi; model thông minh hơn mắc ít lỗi hơn, cần ít turn hơn — khi nào bạn chấp nhận nó sai vài lần?
+15. **Models will become so fast that UI will be generated on the fly** — menu, settings, dashboard phần lớn là API cho con người dùng với máy ngu; máy thông minh cần ít UI hơn nhiều.
+16. **It'll take a while for this to play out** — cần cả một thế hệ để "new software" thay "old software"; như vẫn có người làm ASP developer hôm nay, 10 năm nữa vẫn sẽ có người viết code — nhưng bạn có muốn công việc đó không?
+
+![Danh sách 16 điều Thorsten Ball tin về tương lai phát triển phần mềm](assets/the-code-nobody-reads/img02.jpeg)
+*Hình gốc từ bài viết của Addy Osmani.*
+
 **Hai chi phí quyết định tốc độ chuyển đổi.** Mọi ngành sẽ ngừng đọc hầu hết code từng dòng khi có một lý do tốt khác để tin code đó. Điểm khác lần này: thứ viết code không thể chứng nhận như các code generator cũ, vì nó không cho cùng một đáp án hai lần một cách đáng tin. Nên niềm tin phải đến từ việc kiểm tra ta xây quanh nó. Tốc độ một team hay ngành tới được đó phụ thuộc vào hai chi phí: (1) chi phí kiểm tra code không ai đọc, và (2) chi phí khắc phục một thất bại mà các check bỏ sót.
+
+![Hai chi phí quyết định tốc độ ngừng đọc code — chi phí kiểm tra và chi phí khắc phục thất bại bị bỏ sót](assets/the-code-nobody-reads/img04.png)
+*Hình gốc từ bài viết của Addy Osmani.*
 
 **Review chưa bao giờ chủ yếu là bắt bug.** Nghiên cứu của Microsoft năm 2013 hỏi developer vì sao họ review: tìm defect là câu trả lời đứng đầu, nhưng khi phân loại 570 comment review thì chỉ **14%** là về defect; phần còn lại là dạy, chia sẻ context, gợi ý cách tốt hơn, giữ chuẩn team. Vì vậy "máy sẽ review thay" là câu trả lời yếu hơn nghe qua: bắt bug là phần máy đang giỏi dần, nhưng dạy nghề và giữ chuẩn thì không tự động theo.
 
 **Bằng chứng máy review đang làm được (Anthropic).** Một automated Claude reviewer chạy trên gần như mọi PR; engineer đánh dấu **dưới 1%** finding của nó là sai. Từ khi bắt đầu, tỷ lệ PR nhận được substantive review comment tăng từ **16% lên 54%**. Nó không approve gì — theo lời Anthropic, "đó vẫn là quyết định của con người". Trong một retrospective analysis, Anthropic thấy review tự động mọi thay đổi có thể đã bắt được khoảng **một phần ba** số bug đứng sau các incident trên claude.ai trước khi ra production. Một phần ba là con số lớn với một reviewer không bao giờ mệt; nhưng nó cũng nói lên điều khó chịu: đa số bug đó đã lọt qua những người cẩn thận nhìn thẳng vào change — tác giả đoán vì code fail ở production thường **trông vẫn ổn trong diff**. Quy mô: trong quý 2/2026, engineer Anthropic điển hình merge gấp **8 lần** lượng code mỗi ngày so với 2024, trong vai "directing and reviewing, rather than typing" — không ai đọc cẩn thận gấp 8 lần lượng code. Khi Anthropic khảo sát engineer của mình, đa số nói họ chỉ có thể "fully delegate" **0–20%** công việc cho Claude; phần còn lại vẫn cần giám sát và kiểm tra chủ động, nhất là việc high-stakes. Không đọc từng dòng không đồng nghĩa không chú ý.
 
+![Số liệu Anthropic về automated review — dưới 1% finding sai, 16% lên 54%, 8x code merged mỗi ngày](assets/the-code-nobody-reads/img05.png)
+*Hình gốc từ bài viết của Addy Osmani.*
+
 **Vấn đề không phải là không ai đọc code — mà là không có gì thay thế việc đọc.** Team trong bài đăng kia không chuyển niềm tin từ diff sang check; họ ngừng đọc diff và đặt vận tốc vào chỗ niềm tin từng ở. Họ làm chuyển đổi theo thứ tự tệ nhất có thể: đưa chi phí đầu tiên về 0 bằng cách không kiểm tra gì, nên sẽ phải trả chi phí thứ hai — khắc phục các thất bại mà không có check nào bắt được — kèm lãi. Thứ tự đó không phải ngẫu nhiên: người ở trên ra quyết định, khi viết code không còn là bottleneck thì câu hỏi duy nhất còn lại là vì sao mọi thứ vẫn chậm. Tool thường lan truyền bottom-up (từng developer tự thấy có ích); cách làm này bị áp top-down — và khác biệt đó quan trọng. Nhắc lại review từng làm gì: dạy, giúp mọi người biết thay đổi, để team giữ chuẩn chất lượng của chính mình. **Ra lệnh cho team ngừng đọc không chỉ gỡ một check defect — mà là nói với họ rằng chuẩn không còn là của họ để giữ.**
+
+![Hai luồng đối lập — trust chuyển sang check, và xóa việc đọc nhưng giữ tốc độ](assets/the-code-nobody-reads/img06.png)
+*Hình gốc từ bài viết của Addy Osmani.*
 
 **Phiên bản làm được (boring nhưng đúng).** Mọi PR qua một vòng multi-agent first pass: tìm bug, verify, xếp theo severity, gợi ý fix. Change có blast radius nhỏ trên code ít nhạy cảm — và thường có rất nhiều change như vậy — có thể qua vòng human pass nhẹ hơn khi first pass đã sạch. Path lõi và nhạy cảm vẫn cần owner và human review cẩn thận; đó là nơi tác giả dành attention. Dù thế nào, một con người approve merge. **Agent làm first pass, con người bao phủ blast radius.** Không ai trong vòng đó bấm enter 13 tiếng, vì bấm enter chưa bao giờ là việc của con người — việc là quyết định cái gì đáng chú ý. Cảm giác "no sense of victory" trong bài đăng kia chính là cảm giác khi công ty lấy mất cả quyết định đó khỏi bạn.
 

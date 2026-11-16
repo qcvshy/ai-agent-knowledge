@@ -21,7 +21,20 @@ Trong agentic engineering, hành động đã chuyển từ prompting sang opera
 
 **Hai trục thay cho một thang.** Hầu hết tranh luận về autonomy đều lẫn lộn hai câu hỏi phải tách riêng: một agent đơn lẻ được phép đi xa khỏi bạn tới đâu, và bạn giỏi điều phối nhiều agent tới mức nào. Trục agency: thấp là gợi ý hành động rồi chờ quyết định; giữa là làm một task có giới hạn, báo cáo liên tục kèm bằng chứng để bạn còn lái được; cao là làm việc hướng tới goal — thử nghiệm, học, test, bị kẹt thì hỏi, đổi cách làm, trả về toàn bộ bằng chứng. Trục orchestration: thấp là một agent, một thread; giữa là nhiều agent, mỗi agent một worktree, làm các goal khác nhau nhưng tách biệt; cao là một orchestrator nhận backlog/issue tracker/lịch làm đầu vào và biến thành công việc liên tục, bạn chỉ can thiệp khi có lỗi — "management by exception".
 
+**Thang một trục của Steve Yegge (hình trong bài gốc, "Welcome to Gas Town").** Thang có 8 nấc L1–L8 theo trục "AI autonomy + trust", chia thành 3 thời kỳ: **IDE era** — L1 No AI (workflow truyền thống, không có AI trong vòng lặp), L2 Agent in IDE, permissions on (agent trong editor, hỏi trước mỗi lần sửa file), L3 YOLO mode (tắt permission, agent chạy tự do trong IDE, trust tăng dần); **Agent-first** — L4 Diffs fade, conversation leads (ngừng review từng diff, chuyển sang lái hướng đi của agent), L5 Agent-first, IDE later (làm việc trong conversation với agent, editor chỉ là nơi đọc lại code sau đó); **Orchestration** — L6 Agent multiplexing (chạy nhiều agent cùng lúc, nhảy qua lại giữa các stream để không rảnh), L7 10+ agents, managed by hand (nhiều agent song song hơn một người theo dõi nổi — "this is where the mess starts"), L8 Build your own orchestrator (tự viết lớp điều phối: spawning, routing, quản lý agent bằng code).
+
+![Thang tự chủ 8 nấc L1–L8 của Steve Yegge qua 3 thời kỳ](assets/agentic-autonomy-levels/0-yegge-ladder.webp)
+*Hình gốc từ bài viết của Addy Osmani.*
+
+**Hình hai trục trong bài gốc** vẽ 6 mức L0–L5 thành một đường cong ("the frontier") từ góc dưới-trái (agency thấp, orchestration thấp) lên góc trên-phải — nhưng hình cũng đánh dấu hai vị trí ngoài đường cong, chứng tỏ hai trục độc lập với nhau: **"Supervised fleet"** (orchestration cao, agency thấp — nhiều agent nhưng mỗi agent ít tự chủ) và **"Full YOLO, one agent"** (agency cao, orchestration thấp — một agent duy nhất chạy tự do).
+
+![Biểu đồ hai trục agency và orchestration với 6 mức tự chủ](assets/agentic-autonomy-levels/1-two-axis.webp)
+*Hình gốc từ bài viết của Addy Osmani.*
+
 **6 mức tự chủ qua 3 thời kỳ.** Đọc thang từ dưới lên là đi qua 3 thời kỳ: (1) assisted — bạn cầm lái, agent hỗ trợ; (2) agent-led — agent làm chủ một task/goal có giới hạn, bạn vẫn ở gần để lái và verify; (3) orchestration — hệ thống tự chạy show, điều phối nhiều agent, bạn chỉ vào khi có sự cố. Một ngày làm việc tốt thường chạm nhiều mức, đổi qua lại giữa các thời kỳ vài lần trong một task — đó là bình thường, không phải lỗi.
+
+![6 mức tự chủ xếp chồng qua 3 thời kỳ](assets/agentic-autonomy-levels/2-six-levels.webp)
+*Hình gốc từ bài viết của Addy Osmani.*
 
 - **Level 0: Assist** — agent gợi ý (autocomplete, inline edit, thảo luận trong chat), bạn luôn là người quyết định có làm theo hay không. Dùng cho lỗi đắt đỏ, thay đổi nhỏ, hoặc khi bạn đang hình thành phán đoán của mình. Verification chủ yếu diễn ra local. Điều kiện thoát: bạn chấp nhận hoặc từ chối từng gợi ý.
 - **Level 1: Supervised action** — agent sửa code hoặc chạy lệnh thay bạn, hỏi trước khi làm bất cứ gì có hệ quả. Đây là tư thế mặc định của đa số người dùng. Chạy trong sandbox local với approval trước khi áp dụng — mỗi approval là một lần verification độc lập. Failure mode là approval fatigue: mọi approval trông giống nhau dù nội dung khác nhau. Cách xử lý: soi diff, dùng heuristic, hỏi thêm người khác, hoặc ủy quyền phê duyệt cho một reviewer agent riêng (Codex Auto-review làm vậy). Điều kiện thoát: từng thay đổi được phê duyệt rõ ràng trước khi áp dụng.
@@ -45,6 +58,11 @@ Trong agentic engineering, hành động đã chuyển từ prompting sang opera
 4. **Fleet cosplay** — hàng chục agent chạy song song nhưng con người vẫn điều phối từng dependency bằng tay. Cách sửa: shared state, ownership rule, dependency tracking tốt hơn; giới hạn WIP nhỏ buộc phải mã hóa và ghi lại các bước điều phối cho tới khi orchestration tự động hóa được.
 
 **Bài tập calibration.** Xem lại 10 task gần nhất làm cùng agent. Với mỗi task, ghi lại: mức autonomy đã dùng, rủi ro, độ dễ đảo ngược, bằng chứng đã tạo để đáp ứng verification, thời gian review, có phải rework không, và mức autonomy đã chọn có còn phù hợp lần sau không.
+
+**Hình cuối bài gốc — "New work is real work" (hình trong bài gốc).** Hình này không vẽ lại thang 6 mức mà diễn đạt hệ quả của nó: "Automation moves the floor" — lớp task tự động (typing, boilerplate, first drafts, routine fixes, repeated checks) chìm xuống dưới, còn engineering "moves up a level": ít keystroke hơn nhưng "more surface area" (bề mặt trách nhiệm rộng hơn). Công việc mới của engineer gồm ba mảng: **loop design** (cái gì chạy, khi nào, vì sao), **evidence design** (cái gì chứng minh là nó đã chạy đúng), **brownfield care** (giữ hệ thống thật khỏe mạnh). Kết luận của hình: "Not less engineering" — không phải ít engineering hơn, và các nút thắt mới là coordination, verification, maintenance, product judgment và incident learning.
+
+![New work is real work — automation moves the floor, engineering moves up a level](assets/agentic-autonomy-levels/3-calibrated-autonomy.webp)
+*Hình gốc từ bài viết của Addy Osmani.*
 
 Nhận xét thêm: khung 6 mức này chồng chéo với bài "Loop Engineering" (cùng tác giả) ở Level 3–5 — hai bài nên đọc cùng nhau: bài này cho biết *chọn mức nào*, bài kia cho biết *xây loop ra sao*. Nhận xét thêm: các con số Anthropic là dữ liệu telemetry của chính nhà cung cấp Claude Code, nên đọc như bằng chứng về hành vi người dùng của một tool cụ thể, không phải chân lý phổ quát về mọi agent.
 

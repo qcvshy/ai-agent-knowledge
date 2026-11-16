@@ -39,16 +39,32 @@ Ngoài ra: ghi rõ stack kèm phiên bản ("React 18 với TypeScript, Vite, Ta
 3. **Tasks:** agent chia spec và plan thành các task nhỏ, kiểm chứng độc lập được (kiểu TDD cho agent) — ví dụ thay vì "build authentication" thì thành "tạo endpoint đăng ký user có validate định dạng email".
 4. **Implement:** agent làm từng task; con người verify ở mỗi giai đoạn trước khi sang giai đoạn sau.
 
-**Điều kiện thoát / tiêu chí kết thúc:** không chuyển giai đoạn khi giai đoạn hiện tại chưa được validate; "done" phải được định nghĩa bằng test hoặc tiêu chí thành công trong spec, không phải bằng cảm giác "có vẻ xong".
+![Sơ đồ workflow Spec Kit: Specify, Plan, Tasks, Implement, mỗi giai đoạn đều có Validate](assets/how-to-write-a-good-spec-for-ai-agents/01-spec-driven-workflow.jpeg)
+
+*Hình gốc từ bài viết của Addy Osmani.*
+
+**Điều kiện thoát / tiêu chí kết thúc:** không chuyển giai đoạn khi giai đoạn hiện tại chưa được validate; "done" phải được định nghĩa bằng test hoặc tiêu chí thành công trong spec, không phải bằng cảm giác "có vẻ xong". Hình trong bài gốc vẽ vòng lặp này thành SPEC (refine) → CODE (generate) → TEST (verify): test fail thì quay lại bước code, test pass mới coi là done.
+
+![Sơ đồ vòng lặp SPEC (refine) → CODE (generate) → TEST (verify): test fail quay lại code, test pass mới done](assets/how-to-write-a-good-spec-for-ai-agents/04-spec-iteration-loop.jpeg)
+
+*Hình gốc từ bài viết của Addy Osmani.*
 
 **Nguyên tắc 5 — Chia nhỏ: một nhiệm vụ tập trung mỗi lần (divide and conquer).** Nhồi toàn bộ project vào một prompt gây "curse of instructions" — càng nhiều chỉ thị cùng lúc, model càng khó tuân thủ hết (nghiên cứu cho thấy ngay cả GPT-4 và Claude cũng gặp vấn đề này). Các kỹ thuật chia nhỏ:
 - **Chia spec theo phase hoặc component:** tách file/section (ví dụ SPEC_backend.md, SPEC_frontend.md), mỗi task chỉ nạp phần spec liên quan cộng các ràng buộc toàn cục.
+
+![Sơ đồ so sánh monolithic prompt với modular prompts theo từng task](assets/how-to-write-a-good-spec-for-ai-agents/02-modular-specs.jpeg)
+
+*Hình gốc từ bài viết của Addy Osmani.*
 - **Extended TOC / tóm tắt phân tầng:** nhờ agent tóm tắt spec thành outline ngắn kèm tag tham chiếu tới section chi tiết; giữ "bản đồ tổng thể" trong prompt, chi tiết chỉ nạp khi cần.
 - **Sub-agent hoặc skill cho từng phần spec:** mỗi sub-agent có context riêng và system prompt riêng (ví dụ Database Designer chỉ biết phần data model), agent chính điều phối.
 - **Agent song song để tăng throughput:** một agent viết code, một agent viết test; hoặc build các component độc lập cùng lúc. Bắt đầu tối đa 2-3 agent, dùng MCP để chia sẻ tool, và định ranh giới rõ ràng để các agent không giẫm chân nhau. Bảng so sánh trong bài: single agent đơn giản, dễ debug, hợp module độc lập và project vừa/nhỏ; multi-agent throughput cao, hợp codebase lớn, nhưng tốn công điều phối và cần bộ nhớ chung.
 
 **Cơ chế kiểm soát chất lượng trong spec:**
 - **Ranh giới 3 tầng:** ✅ Always do (luôn làm, không cần hỏi — ví dụ luôn chạy test trước commit), ⚠️ Ask first (hỏi trước khi làm — sửa schema DB, thêm dependency, đổi CI/CD), 🚫 Never do (cấm tuyệt đối — commit secret, sửa `node_modules/`, xóa test đang fail khi chưa được phép).
+
+![Sơ đồ ranh giới 3 tầng: Always do, Ask first, Never do](assets/how-to-write-a-good-spec-for-ai-agents/03-three-tier-boundaries.jpeg)
+
+*Hình gốc từ bài viết của Addy Osmani.*
 - **Tự kiểm chứng (self-verification):** dặn agent sau khi implement thì đối chiếu kết quả với spec, liệt kê yêu cầu nào chưa đáp ứng.
 - **LLM-as-a-Judge:** dùng agent thứ hai (hoặc prompt riêng) review output của agent đầu theo tiêu chí chất lượng trong spec — hiệu quả với tiêu chí chủ quan như style, readability.
 - **Conformance testing:** bộ test độc lập với ngôn ngữ (thường dạng YAML) đóng vai trò hợp đồng: code của agent phải pass toàn bộ case; ghi tiêu chí conformance trong mục Success của spec.

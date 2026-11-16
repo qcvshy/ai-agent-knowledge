@@ -25,7 +25,13 @@ Khi model đã đủ tốt để viết code hàng loạt, nút thắt cổ chai
 
 **Hai vòng feedback, một nhanh một chậm.** Nếu agent không tự verify được output, nó thực chất đang đoán; và một phỏng đoán sai sẽ được verify bởi test suite của bạn — tức là vòng lặp qua lại: con người đọc diff, chạy test, checkout app, tìm bug, báo lại. Đó là vòng feedback chậm nhất, đắt nhất, và không scale được quá một con người. Ngược lại, nếu agent tự test được output của mình, nó sẽ viết change, chạy check, đọc output, thử lại nhiều lần cho tới khi pass check — tất cả diễn ra trước khi con người nhìn thấy gì. Tác giả khẳng định khó mà nói quá mức cải thiện chất lượng khi so sánh agent tự verify với vòng lặp do con người chi phối.
 
+![Hai vòng lặp feedback — vòng do con người chi phối chậm và đắt, vòng agent tự verify nhanh và rẻ](assets/the-bottleneck-has-moved/img02.png)
+*Hình gốc từ bài viết của Addy Osmani.*
+
 **Test có một định nghĩa mới.** Nhiều năm nay test là công cụ chính con người dùng để tìm bug và refactor an toàn. Những lý do đó vẫn đúng, nhưng giờ test còn là **cách agent cảm nhận thế giới và biết khi nào thì xong**. Không phải test nào cũng có giá trị ngang nhau cho mục đích này.
+
+![Tổng quan các loại test đáng đầu tư cho agent — example test, property, E2E, differential và fast & deterministic](assets/the-bottleneck-has-moved/img01.png)
+*Hình gốc từ bài viết của Addy Osmani.*
 
 **E2E test là oracle tốt nhất cho agent.** Nếu chỉ được chọn một loại test, tác giả chọn E2E: nó mô tả việc người dùng thật làm (đăng ký, thêm hàng vào giỏ, checkout, thấy xác nhận), bỏ qua cấu trúc nội bộ của code và chỉ thấy những gì người dùng thấy. Vì vậy E2E rất khó bị "lừa": unit test dựa trên mock có thể pass trong khi feature vẫn hỏng — vì agent và test của bạn cùng chia sẻ một hiểu lầm. E2E thì khác: hoặc toàn bộ luồng chạy được, hoặc không. Giá trị riêng của E2E với agent (ngoài CI/CD):
 - Chỉ bao phủ các user flow quan trọng, có ý nghĩa — không phải mọi path có thể.
@@ -34,6 +40,9 @@ Khi model đã đủ tốt để viết code hàng loạt, nút thắt cổ chai
 - Định nghĩa "done": "Implement this feature" quá mơ hồ; "Make this E2E test pass" là mục tiêu agent tự đuổi theo được.
 - **Đánh đổi thật:** E2E chậm hơn và flaky hơn unit test truyền thống. Lựa chọn không phải là loại bỏ chúng mà là ưu tiên một tập nhỏ test có giá trị cao.
 - Ghi chú thêm trong bài (dẫn Lauren, @poteto): ngoài E2E, nên cho agent "tay và mắt" trên hệ thống thật đang chạy — một skill/CLI được duy trì để biết cách launch, điều khiển và quan sát app (CDP, simulator, API harness...) cộng với một **feature map**: danh mục theo góc nhìn người dùng — feature nào tồn tại, người dùng thật tới đó bằng cách nào, phím tắt/selector, kết quả kỳ vọng và các gotcha.
+
+![E2E test 4 bước — sign up, add to cart, check out, see it worked](assets/the-bottleneck-has-moved/img03.png)
+*Hình gốc từ bài viết của Addy Osmani.*
 
 **Property-based testing — test cái không được phép xảy ra.** Hầu hết test con người viết là test ví dụ: "với input này thì output phải là thế này" — tốt để đảm bảo thứ gì đó chạy được, nhưng kém trong việc đảm bảo thứ gì đó không bao giờ được fail, vì con người không nghĩ ra hết mọi input có thể fail. Property test đảo ngược tiền đề: đặt ra một quy tắc phải luôn đúng, rồi tool sinh hàng trăm/nghìn input để phá vỡ nó. Tool: fast-check (JS/TS), Hypothesis (Python), proptest (Rust). Khi tìm ra lỗi, input được rút gọn về case tối thiểu gây lỗi, không ném ra một blob dữ liệu ngẫu nhiên. Các property thường gặp ở gần như mọi project:
 - Round-trip encoding: encode rồi decode ra đúng giá trị ban đầu; parse rồi serialize ra đúng giá trị ban đầu.
@@ -44,11 +53,17 @@ Khi model đã đủ tốt để viết code hàng loạt, nút thắt cổ chai
 - **Checklist của tác giả khi dùng property test:** bắt đầu với hàm nhỏ, gần như thuần (parser, formatter, tính giá); viết property bằng tiếng Anh thường trước khi code nó; khi thư viện test tìm ra lỗi, lưu lại minimized test case để regression test; khi viết code mới, nhờ agent đưa property thay vì test ví dụ (nó làm việc này rất giỏi một khi được bảo); khi thay hệ thống cũ, sinh diff giữa hai hệ thống.
 - Ghi chú thêm trong bài: Boris Cherny (Claude Code) còn dùng model (Lean, TLA+) cho những state machine, concurrency và data-flow khó nhằn nhất — prompt ngắn có thể phát hiện race condition và bug tinh vi bằng cách xây model, tìm counterexample, tái hiện rồi fix.
 
+![Property-based testing — round-trip, invariants, idempotency, equivalence và shrink lỗi về case nhỏ nhất](assets/the-bottleneck-has-moved/img04.png)
+*Hình gốc từ bài viết của Addy Osmani.*
+
 **Differential testing — hệ thống cũ làm oracle.** Một failure mode kinh điển của rewrite: hệ mới pass test suite mới nhưng lệch khỏi hệ cũ ở nhiều khác biệt nhỏ, không được ghi lại — khoảng cách giữa spec chính thức và hành vi thực tế. Người dùng dựa vào thứ thực sự chạy, không phải thứ spec nói là phải chạy. Differential testing lấp khoảng đó: chạy hệ cũ và hệ mới song song với cùng input; nếu output khác nhau thì hoặc là bug ở hệ mới, hoặc là thay đổi có chủ ý cần ghi lại thành breaking change. **Điều kiện thoát của vòng migration:** mọi khác biệt đều đã được giải thích — hoặc fix, hoặc ghi vào danh sách approved change kèm lý do. Bí quyết để tự tin: chuyển hết mọi thứ qua rồi mới xóa hệ cũ — chạy song song cả hai hệ là gấp đôi công hiểu từng hệ, và tạo ra hai cách khác nhau để migration hỏng. Lời khuyên thực hành:
 - Normalize mọi thứ không quan trọng và thứ tự không mang ý nghĩa ngữ nghĩa trước khi so sánh, để không bị ngập trong false diff vô hạn.
 - Theo dõi intended change trong danh sách approved change: mỗi thay đổi muốn làm đều ghi kèm lý do — giữ cho "khác nhau" không trở thành trạng thái chấp nhận được.
 - Chọn input cho khôn: input chọn tay sẽ bỏ sót edge case hiếm; sinh input ngẫu nhiên, replay mẫu live traffic, hoặc cả hai. Việc này tương đương property-based testing với property "output hệ mới khớp output hệ cũ".
 - Differential testing đặc biệt hợp với migration quy mô lớn có agent hỗ trợ: lặp lại vòng tweak hệ mới → chạy differential test → review mismatch → fix → chạy lại. Vì hệ cũ là oracle nên không cần giải thích từng edge case cho agent. Các team đã làm cả hai cách kể lại rằng đây là chuyển đổi từ "fix một chỗ hỏng rồi tạo ra chỗ hỏng khác" sang "tiến triển có phương pháp qua từng điểm so sánh".
+
+![Differential testing — chạy hệ cũ và hệ mới với cùng input, so sánh output qua normalize và diff](assets/the-bottleneck-has-moved/img05.png)
+*Hình gốc từ bài viết của Addy Osmani.*
 
 **Test phải nhanh và deterministic, nếu không agent học sai bài.** Đây không chỉ là tốn thời gian — mà là một bài huấn luyện. Nếu test chậm hoặc không ổn định, agent sẽ học rằng thỉnh thoảng retry test còn hơn cố fix vấn đề. Con người tử tế với hạ tầng test kém: ta biết test nào là flake, biết rerun CI khi fail, sẵn sàng chờ 20 phút cho một build có thể flaky. Agent thì học từ incentive của vòng lặp: nếu retry test fail mà thỉnh thoảng lại pass, nó sẽ chọn retry làm chiến lược ưa thích; nếu test chạy 15 phút, nó sẽ chạy ít lần hơn, gom nhiều change hơn giữa mỗi lần chạy, và mất khả năng xác định chính xác change nào gây lỗi. Cả hai failure mode đều làm agent tệ đi mà không có dấu hiệu thất bại nào nhìn thấy được — kết quả là output chất lượng thấp hơn cho con người review. Tác giả đưa ra hình mẫu "good" cho hạ tầng test của agent:
 - Test suite chạy đủ nhanh để chạy trong mỗi chu kỳ; với core loop thì dưới 1 giây là tuyệt vời. Viết một command agent dễ tìm và chạy, kèm quiet flag phù hợp.
@@ -58,6 +73,9 @@ Khi model đã đủ tốt để viết code hàng loạt, nút thắt cổ chai
 - Vòng lặp đầu tiên nhanh cho agent; chạy E2E nặng và diff test trước khi integrate change.
 - Coi hạ tầng test là một component mà agent phụ thuộc vào. Cải thiện nó có hiệu ứng cộng dồn tích cực lên mọi task.
 - Thói quen thực hành thêm trong bài: restate mục tiêu rõ ràng ("restate what you think the success criteria are") trước khi code; dùng fresh-context hoặc reviewer agent riêng cho verification; coi chính test được sinh ra cũng là artifact cần soi xét (test này có thực sự phân biệt được implementation đúng với implementation "nghe có vẻ đúng" không?).
+
+![Fast & deterministic — test chậm/flaky dạy agent bài sai, test nhanh và ổn định là chuẩn tốt](assets/the-bottleneck-has-moved/img06.png)
+*Hình gốc từ bài viết của Addy Osmani.*
 
 **Kết luận của tác giả.** Trước khi bảo agent làm thứ gì, phải biết nó phải thành công ở cái gì: một E2E workflow, một property cụ thể, hay một so sánh với hệ thống trước. Bất cứ thứ gì cũng phải nhanh và deterministic, rồi để agent iterate trên solution. Công việc của bạn không cần là đọc từng dòng output, nhưng bạn cần định nghĩa success trông như thế nào — bạn đang dùng judgment của mình tốt hơn, và nó scale tốt hơn việc bạn đọc diff bao giờ hết. Khi test agent của bạn, cần có ví dụ về thứ nên xảy ra và property về thứ không được xảy ra; để thắng, quy trình test của agent cần nhanh và chính xác.
 
