@@ -1,0 +1,78 @@
+---
+title: "Own the Outer Loop"
+author: Addy Osmani
+source_url: "https://addyosmani.com/blog/own-the-outer-loop/"
+date_read: 2026-11-16
+topic: phan-doan-con-nguoi
+source: addy-osmani
+type: principle
+applies_to: [solo, team]
+tool: []
+status: distilled
+---
+
+# Own the Outer Loop
+
+## 1. Tóm tắt
+
+Bản viết lại của keynote bế mạc AI Engineer World's Fair 2026. Tác giả lập luận rằng khi agent đã chạy được inner loop (investigate – implement – verify – repeat) và factory đã chạy ở quy mô lớn, công việc của engineer dịch chuyển lên outer loop: sở hữu accountability cho hệ thống. Ba khái niệm trung tâm là Quality (các check lắp trước khi thả hệ thống), Verdict (quyết định cuối cùng trước khi công việc đi vào hệ thống phụ thuộc) và Answerability (đảm bảo rằng khi bị hỏi, bạn giải thích được vì sao).
+
+## 2. Ý chính
+
+**Ba khái niệm: Quality – Verdict – Answerability.** Quality là mọi check lắp đặt trước khi thả hệ thống chạy; các check tạo ra evidence, và từ evidence mà suy ra Verdict. Verdict là quyết định production cuối cùng: ship, block, redirect, thu hẹp response, thêm guardrail, hay reject hoàn toàn — "The model may write the line, but the Verdict is mine." Answerability là cam kết rằng nếu ai đó hỏi, bạn giải thích được vì sao. Ba khái niệm này là khung để trả lời câu hỏi ai chịu trách nhiệm cho hệ thống agent.
+
+**Agent, loop, factory — và ranh giới là evidence.** Tác giả định nghĩa: agent là model cộng với harness (file, tool, memory, skill, sandbox, permission, observability, recovery); loop là investigate – implement – verify – repeat; factory là nhiều loop chạy cùng lúc ở quy mô lớn. Ở trung tâm factory là ranh giới cẩn thận giữa bên trong và bên ngoài hệ thống: bên trong, agent thu thập input (intent của product team, kiến thức về work đã ship, incident gần đây, feedback user), investigate task, implement plan, verify kết quả; rồi evidence vượt qua ranh giới, con người sở hữu hệ thống phụ thuộc xem evidence và quyết định có tiếp tục không. Tác giả nhấn mạnh: trước đây agent làm inner loop của execution loop, giờ agent chạy cả inner loop — engineer sở hữu outer loop.
+
+**Bên trong là capability, bên ngoài là agency.** Bên trong hệ thống chỉ có một thứ agent làm: capability — investigate task, implement plan, test kết quả, report lại. Bên ngoài hệ thống cũng chỉ có một thứ: agency — quyền quyết định, verify, approve và sở hữu. Điều kiện thoát của inner loop: một independent check (không phải lời tự khẳng định của model) quyết định công việc đã xong.
+
+**Code AI không còn là chuyện nhỏ — số liệu.** Sonar's 2026 State of Code report: 42% code được commit là do AI tạo ra hoặc được AI hỗ trợ đáng kể, và tỷ lệ này được kỳ vọng tiếp tục tăng chứ không chững lại. Nghĩa là tạo ra code ngày càng rẻ; tài nguyên khan hiếm chuyển sang review, validation, understanding và maintenance. Nghiên cứu AI accountability tháng 6/2026 của GitLab: review và validation là bottleneck hiện tại khi dùng AI, và đáng lo hơn là governance thường diễn ra sau khi code đã được tạo — sau khi rủi ro đã được chấp nhận và quyền sở hữu đã mất kiểm soát.
+
+**Back pressure và 4 loop con người vẫn ở lại.** Tác giả phân biệt process với quality: quality chính là back pressure theo nghĩa đen — không cấp cho agent nhiều autonomy tới mức tối đa nó có thể dùng, mà chỉ vừa đủ để ta còn chặn được, điều tiết được, kiểm tra được và giữ được tính người. Các tín hiệu kỹ thuật thông thường (type check, test, hook, sandbox limit, audit log, monitor) chính là back pressure giữ hệ thống trung thực. Tin tưởng hệ thống không có nghĩa là không cần human in the loop — mà là con người không cần ở inner loop, mà ở 4 loop khác: constraints loop (đặt input, kiến trúc, instruction, invariant nào?), sampling loop (sample và review bao nhiêu output?), audit loop (giữ evidence nào và làm sao để audit log hiệu quả?), ownership loop (sở hữu phần nào của production boundary?).
+
+**Agent ship nhiều hơn bạn review được.** Đây là hệ quả trực tiếp: agent có thể ship nhiều hơn khả năng review của con người, và tài nguyên khan hiếm là judgment của con người, được cung cấp thông tin bởi các quality signal như log hay test. Báo cáo tháng 6/2026 về AI cho thấy agentic delegation ở tầm giờ (hour-scale time horizon) về cơ bản đã tới nơi trong môi trường thử nghiệm; vì vậy ranh giới ownership phải được thiết lập ngay khi hệ thống bắt đầu ship nhiều hơn khả năng review.
+
+**Ba chi phí ẩn của delegation.** (1) Cognitive surrender — chấp nhận mù quáng thứ AI đưa ra: khi AI sai, gần ba phần tư số người vẫn chấp nhận đáp án sai và còn tự tin hơn cả khi không có AI (nghiên cứu Wharton, Shaw và Nave — xem chi tiết số liệu ở bài "Earning taste and judgment"). (2) Cognitive debt — xói mòn hiểu biết và trí nhớ về cách giải quyết vấn đề: agent càng lên kế hoạch dài hơi, khoảng cách giữa code agent tạo ra và hiểu biết của bạn càng lớn, chi phí leo lại learning curve tăng gần như theo hàm mũ; thử nghiệm đối chứng ngẫu nhiên của Anthropic: engineer dùng AI đạt 50% trong bài quiz comprehension so với 67% của nhóm không dùng AI — thấp hơn 17 điểm phần trăm. (3) Orchestration tax — spin up nhiều agent thì dễ, nhưng cognitive bandwidth của bạn không song song hóa được: lái agent tránh hành vi tệ, sàng lọc output, ưu tiên việc quan trọng, verify constraint và giả định nguy hiểm nhất — tất cả đều tốn công và không tự động hóa được. Brownfield đặc biệt nguy hiểm ở đây, vì hành vi hệ thống cần audit không nằm trong code mà nằm trong "vết sẹo" (scars) của hệ thống.
+
+**Alpha, decay, taste — ba pattern định hình sự nghiệp.** Alpha là nước đi có giá trị cao nhất của người dẫn đầu; decay là pattern đã thành hình mà mọi người học qua lặp lại (plateau); taste là khả năng cảm nhận sớm nhất sự dẫn đầu của alpha hay sự thay đổi của decay — phán đoán về điều sắp tới trước khi có evidence. Tác giả dẫn ý của Paul Graham (khi ai cũng làm được mọi thứ, chọn làm cái gì mới quan trọng) và định nghĩa operational của Mitchell Hashimoto: taste là đưa ra phán đoán định tính chất lượng cao ở nơi chưa có metric khách quan. Từ giờ taste dẫn dắt mọi thứ: alpha dịch chuyển là taste thay đổi, decay phai đi vì ta bắt đầu taste khác đi. Bước tiếp theo là operationalize taste: đặt tên cho nó để đưa từ limbic sang conscious, luyện qua critique và ví dụ, làm rõ rationale của nó. Và nước đi mang lại lợi thế cạnh tranh bền nhất là liên tục dời "edge" lên cao hơn: từ chỉ làm task, sang dạy nó, hệ thống hóa nó, quyết định khi nào nên làm nó, và sở hữu kết quả.
+
+**Accountability mở rộng factory.** Con người giữ "edge" của hệ thống theo cả hai hướng: chọn việc gì đáng làm, định nghĩa constraint, quyết định evidence có đủ để tiếp tục không, và chăm sóc kết quả. "Accountability will scale the factory" — không có accountability thì không có luật lệ, không có trade-off, không có rủi ro, không có safety net; nếu không ai sở hữu hậu quả của một quyết định thì agency cao chỉ mang lại hỗn loạn. Tác giả kết bằng hình ảnh: half-life của một edge chỉ là một release, nhưng half-life của một signature (tên bạn gắn trên công việc, tới mức bạn cảm thấy có thể đứng sau thứ đã ship) là cả sự nghiệp. Skill cho bạn leverage; accountability biến leverage thành trust.
+
+**Chỉ con người mới thừa hưởng hậu quả.** "Only people can choose. Only people inherit consequence. Agents can be asked to choose, route, merge, and escalate safely inside a policy, but they cannot inherit the consequences." Mọi codebase có lẽ nên đi kèm một dạng **accountability contract** nêu rõ: checklist đã được hiểu khi change được accept, evidence đã đi vào quyết định, ai accountable cho change đó, và trạng thái hệ thống sau khi change bị block — cùng với attention và taste của bạn, evidence/verdict/ownership của bạn, alpha/decay/taste của bạn.
+
+**High agency và agency ladder.** Trong workflow agentic điển hình, **high agency là nghệ thuật biết khi nào delegate, khi nào inspect, khi nào stop, và khi nào own kết quả của một process**. Ladder of agency chạy từ thấp lên cao: flag một potential problem, investigate nó, execute để xử lý nó, diagnose nó, propose solution, recommend fix, và resolve issue. Một rung cao trên ladder là discernment: tìm ra vấn đề, thấy nó không đáng fix, và bỏ qua — "found it, it's not worth fixing, moving on".
+
+**Twelve pillars và brownfield là frontier.** Brownfield là frontier cho factory muốn scale: mọi innovation nhỏ có thể chưa cảm thấy nhiều, nhưng production environment là rất nhiều. Khi build hệ thống hoàn toàn mới, dễ plan và implement đủ back pressure mechanism hơn vì bạn có full control; khi thêm intelligent agent vào legacy system thì khác hẳn. Legacy system bao gồm toàn bộ production behavior, kỳ vọng tương lai của customer, migration history, release và budget cycle, unspoken assumption, edge case, data weirdness, runbook procedural, và mọi vết sẹo (scar) tích lũy mà không ai chăm sóc hệ thống. Làm steward của brownfield đòi hỏi durable engineering: biến implicit knowledge thành explicit constraint, giữ nó coherent qua các team và thế hệ, formalize knowledge đó thành test procedure và functional specification, gắn knowledge đó với objective evidence — đồng thời ratchet failure thành nhiều learning hơn; vì nếu hệ thống không nhận được sự chăm sóc nó luôn nhận, mọi thứ sẽ sụp đổ.
+
+**New work is real work — kết luận.** Công việc sẽ thú vị hơn khi bạn scale: vì khi mọi thứ khác đã được build, người ta sẽ muốn build thứ mới — dùng alpha và taste đã phát triển qua craft để design loop mới graft lên software factory, hoặc build greenfield system dùng toàn bộ knowledge của factory trong một effort elegant, well-meaning, principled; design và implement form of evidence mới đủ tầm verification cho system mới; chăm sóc brownfield system giờ phức tạp tới mức cần dedicated attention; design và quản lý back-pressure mechanism mới; design agent mới; và build agency. Và khi làm vậy, họ sẽ thấy tất cả đều là real work — đó là điều tốt. Automation tạo ra bottleneck: bottleneck trong production đáng để own, vì automation cho control ở industrial scale — nhưng cũng có bottleneck mới phát sinh từ industrial scale. **Bottleneck dịch chuyển từ "can we build this?" sang "should this exist, can we answer for it?"** Tác giả đề xuất một operating model thực tế để scale agentic engineering: có inner loop và outer loop; inner loop là nơi work được làm; loop được design càng independent càng tốt; **đặt mọi quality assurance và verification bên trong loop; một khi đã design và validate chính loop đó, việc còn lại duy nhất là grant autonomy bằng cách đặt back-pressure mechanism kiểm soát tốc độ chạy loop và scope hoạt động của nó, và đặt con người vào đúng quyết định của họ**. Đừng treat understanding như hand-off hay release gate, mà như point of decision nơi con người được primed để đưa insight của mình; và với mọi artifact tồn tại và được feed back vào production, vào team và engineer mới, hãy để lại artifact tốt hơn. **"Build the factory; keep the lights on; make work legible, verifiable, owned."** Agent có thể viết code, nhưng trước khi nó tới tay user, ai đó phải giải thích vì sao nó nên tồn tại, vì sao nó đủ an toàn để thành một phần của production, và họ sẽ làm gì khi nó sai. Đó là agentic engineering ở outer loop — đó là công việc bây giờ.
+
+Nhận xét thêm: bài này trùng lặp đáng kể với "Software Factories, Light and Dark" (cùng các khái niệm loop/harness/factory, back pressure, inner/outer loop) — khác biệt chính là bài này đi sâu vào accountability và 3 chi phí ẩn, trong khi bài kia đi sâu vào dark/light factory và tiêu chí cho loop tự động. Nhận xét thêm: một số số liệu trong bài (ví dụ 42% của Sonar) được tác giả trích từ báo cáo của bên thứ ba mà bài viết không đính kèm phương pháp đo chi tiết trong bản text đã đọc.
+
+## 3. Áp dụng thế nào
+
+- [ ] **Bước 1 — Vẽ ranh giới evidence của team:** liệt kê evidence nào phải vượt qua ranh giới trước khi ship (diff, test, log, lời giải thích ngắn nối chúng lại) và ai là người sở hữu Verdict cho từng loại thay đổi.
+- [ ] **Bước 2 — Định nghĩa Verdict rõ ràng cho từng thay đổi:** ship, block, redirect, thu hẹp response, thêm guardrail, hay reject — và ghi lại Verdict cùng lý do để sau này answerable.
+- [ ] **Bước 3 — Đặt con người vào đúng 4 loop:** constraints (input, kiến trúc, invariant), sampling (review bao nhiêu output), audit (giữ evidence nào, audit log hiệu quả ra sao), ownership (sở hữu phần nào của production boundary) — và rút con người khỏi inner loop.
+- [ ] **Bước 4 — Đo khoảng cách trust-verification:** nếu team vẫn bày tỏ distrust với AI code nhưng chưa đưa distrust đó vào quy trình verification, bổ sung check cho tới khi mức verification khớp với mức nghi ngờ.
+- [ ] **Bước 5 — Chống 3 chi phí ẩn:** time-box nỗ lực giải quyết các step không actionable; dùng worktree, scope và evidence để giảm coupling giữa plan ban đầu và work phát sinh; đặt mọi thay đổi trong software thành opt-in permission; ưu tiên attention trong quyết định kiến trúc.
+- [ ] **Bước 6 — Operationalize taste của team:** đặt tên cho taste đang theo đuổi, luyện qua critique và ví dụ cụ thể, viết rõ rationale — để taste thành thứ có thể thảo luận và truyền lại, không chỉ là cảm giác.
+- [ ] **Bước 7 — Dời edge lên cao:** với mỗi task lặp lại, hỏi xem team đã tiến từ "làm task" lên "dạy task, hệ thống hóa task, quyết định khi nào làm task, sở hữu kết quả" tới đâu.
+- [ ] **Bước 8 — Viết accountability contract cho mỗi change:** ghi rõ checklist đã hiểu khi accept change, evidence đã dùng cho quyết định, ai accountable cho change, và trạng thái hệ thống nếu change bị block — vì chỉ con người mới thừa hưởng hậu quả, agent thì không.
+- [ ] **Bước 9 — Luyện agency ladder:** với mỗi vấn đề agent flag, đi hết ladder — flag → investigate → execute → diagnose → propose → recommend → resolve — và coi discernment (tìm ra vấn đề nhưng quyết định không đáng fix, bỏ qua) là một rung cao, không phải thất bại.
+- [ ] **Bước 10 — Chăm sóc brownfield như steward:** biến implicit knowledge (unspoken assumption, edge case, data weirdness, runbook, "vết sẹo" của hệ thống) thành explicit constraint, formalize thành test procedure và functional spec gắn với objective evidence; mỗi failure phải ratchet thành learning.
+- [ ] **Bước 11 — Để lại artifact tốt hơn:** với mọi artifact được feed back vào production/team mới, đảm bảo nó legible, verifiable và owned — và trước khi ship, ai đó phải giải thích được vì sao nó nên tồn tại, vì sao đủ an toàn, và sẽ làm gì khi nó sai.
+
+## 4. Giới hạn
+
+- Bài viết là bản viết lại của một keynote, nên nhiều ý được trình bày qua slide/hình ảnh (24 hình) mà bản text chỉ trích được caption; chi tiết trong hình (ví dụ biểu đồ AI code share, delegation depth) không đọc được đầy đủ.
+- Các số liệu (Sonar 42%, GitLab 6/2026, Anthropic 50% vs 67%) là trích dẫn từ báo cáo bên thứ ba; bài viết không trình bày phương pháp đo trong phần text đã đọc, nên dùng làm tham chiếu chứ không phải số liệu đã tự kiểm chứng.
+- Bài viết trùng lặp nhiều với "Software Factories, Light and Dark" (cùng tác giả, cùng series) — đọc cả hai sẽ thấy lặp lại các khái niệm loop/harness/factory và back pressure.
+- Khung Quality–Verdict–Answerability mang tính nguyên tắc; bài viết không đưa ra template hay checklist cụ thể để một team triển khai Verdict log hay audit loop.
+
+## 5. Nguồn
+
+- Bài gốc: https://addyosmani.com/blog/own-the-outer-loop/
+- Tác giả: Addy Osmani
+- Ngày đọc: 2026-11-16
+- Ngày đăng bài gốc: 2026-07-15
+- Bài viết là bản viết lại của keynote bế mạc AI Engineer World's Fair 2026 của tác giả.
+- Số liệu trích trong bài: Sonar's 2026 State of Code report (42% code commit do AI tạo/hỗ trợ); GitLab June 2026 AI accountability research; thử nghiệm đối chứng ngẫu nhiên của Anthropic (50% vs 67% comprehension quiz).
