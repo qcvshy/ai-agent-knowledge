@@ -2,7 +2,7 @@
 
 Kho kiến thức chắt lọc từ các bài viết của chuyên gia về sử dụng AI và Agent hiệu quả. Mỗi bài được chắt lọc thành một file riêng trong `articles/<nguồn>/`, gồm 5 mục: Tóm tắt, Ý chính, Áp dụng thế nào, Giới hạn, Nguồn.
 
-**Tổng: 36 bài của Addy Osmani** (3 bài pilot + 33 bài chắt lọc ngày 2026-11-16), sắp xếp theo chủ đề.
+**Tổng: 40 bài của Addy Osmani** (3 bài pilot + 33 bài chắt lọc ngày 2026-11-16 + 4 bài mới chắt lọc ngày 2026-11-19), sắp xếp theo chủ đề.
 
 ## spec-va-ke-hoach
 
@@ -19,6 +19,7 @@ Kho kiến thức chắt lọc từ các bài viết của chuyên gia về sử
 | Agent Harness Engineering | pattern | greenfield, brownfield, solo, team | [articles/addy-osmani/agent-harness-engineering.md](articles/addy-osmani/agent-harness-engineering.md) |
 | Agent Skills | pattern | greenfield, brownfield, solo, team | [articles/addy-osmani/agent-skills.md](articles/addy-osmani/agent-skills.md) |
 | The Agent Stack Bet | principle | greenfield, brownfield, team | [articles/addy-osmani/the-agent-stack-bet.md](articles/addy-osmani/the-agent-stack-bet.md) |
+| Which Claude model should you build with? Fable, Opus, Sonnet, or Haiku | checklist | greenfield, brownfield, solo, team | [articles/addy-osmani/which-claude-model-should-you-build-with.md](articles/addy-osmani/which-claude-model-should-you-build-with.md) |
 
 ## loop-va-dieu-phoi
 
@@ -35,6 +36,7 @@ Kho kiến thức chắt lọc từ các bài viết của chuyên gia về sử
 | The Future of Agentic Coding | principle | greenfield, brownfield, solo, team | [articles/addy-osmani/the-future-of-agentic-coding.md](articles/addy-osmani/the-future-of-agentic-coding.md) |
 | The Orchestration Tax | principle | solo, team | [articles/addy-osmani/the-orchestration-tax.md](articles/addy-osmani/the-orchestration-tax.md) |
 | Your AI coding agents need a manager | pattern | solo, team | [articles/addy-osmani/your-ai-coding-agents-need-a-manager.md](articles/addy-osmani/your-ai-coding-agents-need-a-manager.md) |
+| Your coding agents made you a manager | pattern | solo, team | [articles/addy-osmani/your-coding-agents-made-you-a-manager.md](articles/addy-osmani/your-coding-agents-made-you-a-manager.md) |
 | Your parallel Agent limit | principle | solo, team | [articles/addy-osmani/your-parallel-agent-limit.md](articles/addy-osmani/your-parallel-agent-limit.md) |
 
 ## review-va-chat-luong
@@ -45,6 +47,7 @@ Kho kiến thức chắt lọc từ các bài viết của chuyên gia về sử
 | Agentic Code Review | pattern | greenfield, brownfield, solo, team | [articles/addy-osmani/agentic-code-review.md](articles/addy-osmani/agentic-code-review.md) |
 | Audit your Agent files | checklist | greenfield, brownfield, solo, team | [articles/addy-osmani/audit-your-agent-files.md](articles/addy-osmani/audit-your-agent-files.md) |
 | How the Claude Code team does code review | pattern | team | [articles/addy-osmani/how-the-claude-code-team-does-code-review.md](articles/addy-osmani/how-the-claude-code-team-does-code-review.md) |
+| How the Claude Code team thinks about verification | pattern | greenfield, brownfield, solo, team | [articles/addy-osmani/how-the-claude-code-team-thinks-about-verification.md](articles/addy-osmani/how-the-claude-code-team-thinks-about-verification.md) |
 | The bottleneck has moved from writing code to knowing it's correct. | principle | greenfield, brownfield, solo, team | [articles/addy-osmani/the-bottleneck-has-moved.md](articles/addy-osmani/the-bottleneck-has-moved.md) |
 | The Code Nobody Reads | principle | greenfield, brownfield, solo, team | [articles/addy-osmani/the-code-nobody-reads.md](articles/addy-osmani/the-code-nobody-reads.md) |
 
@@ -54,6 +57,7 @@ Kho kiến thức chắt lọc từ các bài viết của chuyên gia về sử
 |---|---|---|---|
 | Agentic Skill Decay | principle | greenfield, brownfield, solo, team | [articles/addy-osmani/agentic-skill-decay.md](articles/addy-osmani/agentic-skill-decay.md) |
 | Cognitive Surrender | principle | solo, team | [articles/addy-osmani/cognitive-surrender.md](articles/addy-osmani/cognitive-surrender.md) |
+| Critical thinking when agents do the work | principle | solo, team | [articles/addy-osmani/critical-thinking-when-agents-do-the-work.md](articles/addy-osmani/critical-thinking-when-agents-do-the-work.md) |
 | Don't Outsource the Learning | principle | solo, team | [articles/addy-osmani/dont-outsource-the-learning.md](articles/addy-osmani/dont-outsource-the-learning.md) |
 | Earning taste and judgment | checklist | solo, team | [articles/addy-osmani/earning-taste-and-judgment.md](articles/addy-osmani/earning-taste-and-judgment.md) |
 | Human judgment doesn't leave the software factory. It relocates. | principle | brownfield, solo, team | [articles/addy-osmani/human-judgment-software-factory.md](articles/addy-osmani/human-judgment-software-factory.md) |
@@ -74,6 +78,8 @@ Kho kiến thức chắt lọc từ các bài viết của chuyên gia về sử
 
 - **"The Future of Agentic Coding" (blog) = Substack "Conductors to Orchestrators"** — cùng nội dung đăng lại, chỉ chắt lọc 1 lần (file `the-future-of-agentic-coding.md`).
 - Không có bài nào không đọc được: 5 file từng đọc dở do HTTP 429 (the-ai-native-software-engineer, the-80-problem-in-agentic-coding, coding-for-the-future-agentic-world, self-improving-coding-agents, own-the-outer-loop) đã được đọc nốt 100% ngày 2026-11-16; bài "How the Claude Code team does code review" đã tìm được URL gốc trên claude.dev và chắt lọc đầy đủ.
+- **Đợt bổ sung 2026-11-19 (4 bài):** hai bài X article đăng trước đợt 16/11 nhưng bị sót vì đăng trên X chứ không phải blog/Substack/claude.dev — "Critical thinking when agents do the work" (03/11/2026) và "Your coding agents made you a manager" (08/11/2026); một bài claude.dev đăng đúng ngày 16/11 — "How the Claude Code team thinks about verification" (16/11/2026); một bài claude.dev đăng 09/11/2026 — "Which Claude model should you build with?" (09/11/2026). Hai bài X không mở trực tiếp được (x.com bị chặn) nên toàn văn đọc qua bản mirror đầy đủ, ghi rõ trong mục Nguồn của từng file.
+- **Bài claude.dev không phải của Addy, đã loại (đợt 2026-11-19):** "Safely scaling multi-agent teams with Claude Fable 5.2" (09/11/2026, tác giả Barry Zhang, Tianyi Peng, Elle Najt, Keller Scholl, Lance Martin) và "Using a 'chaos loop' to harden the Claude Docs launch" (17/11/2026, tác giả Vivek Nair) — không phải bài của Addy Osmani nên không chắt lọc.
 
 ## Ghi chú tra cứu
 
