@@ -2,7 +2,7 @@
 
 Kho kiến thức chắt lọc từ các bài viết của chuyên gia về sử dụng AI và Agent hiệu quả. Mỗi bài được chắt lọc thành một file riêng trong `articles/<nguồn>/`, gồm 5 mục: Tóm tắt, Ý chính, Áp dụng thế nào, Giới hạn, Nguồn.
 
-**Tổng: 47 bài (40 bài của Addy Osmani + 7 bài của Andrej Karpathy, trong đó 3 bài pilot chắt lọc ngày 2026-11-20, 1 bài chắt lọc ngày 2026-11-21, 1 bài "Sequoia Ascent 2026 summary" chắt lọc ngày 2026-11-21, và 2 bài "HackerTube" + "Software 2.0" chắt lọc ngày 2026-11-21), sắp xếp theo chủ đề.**
+**Tổng: 50 bài (40 bài của Addy Osmani + 7 bài của Andrej Karpathy + 3 bài của Matt Pocock, trong đó 3 bài pilot chắt lọc ngày 2026-11-20, 1 bài chắt lọc ngày 2026-11-21, 1 bài "Sequoia Ascent 2026 summary" chắt lọc ngày 2026-11-21, 2 bài "HackerTube" + "Software 2.0" chắt lọc ngày 2026-11-21, và 3 bài pilot Matt Pocock chắt lọc ngày 2026-11-21), sắp xếp theo chủ đề.**
 
 ## spec-va-ke-hoach
 
@@ -18,7 +18,9 @@ Kho kiến thức chắt lọc từ các bài viết của chuyên gia về sử
 |---|---|---|---|
 | Agent Harness Engineering | pattern | greenfield, brownfield, solo, team | [articles/addy-osmani/agent-harness-engineering.md](articles/addy-osmani/agent-harness-engineering.md) |
 | Agent Skills | pattern | greenfield, brownfield, solo, team | [articles/addy-osmani/agent-skills.md](articles/addy-osmani/agent-skills.md) |
+| Cursor Rules for Better AI Development | checklist | greenfield, brownfield, solo, team | [articles/matt-pocock/cursor-rules-for-better-ai-development.md](articles/matt-pocock/cursor-rules-for-better-ai-development.md) |
 | Karpathy-inspired Claude Code Guidelines | checklist | greenfield, brownfield, solo, team | [articles/andrej-karpathy/karpathy-inspired-claude-code-guidelines.md](articles/andrej-karpathy/karpathy-inspired-claude-code-guidelines.md) |
+| Skills for Real Engineers | checklist | greenfield, brownfield, solo, team | [articles/matt-pocock/skills-for-real-engineers.md](articles/matt-pocock/skills-for-real-engineers.md) |
 | The Agent Stack Bet | principle | greenfield, brownfield, team | [articles/addy-osmani/the-agent-stack-bet.md](articles/addy-osmani/the-agent-stack-bet.md) |
 | Which Claude model should you build with? Fable, Opus, Sonnet, or Haiku | checklist | greenfield, brownfield, solo, team | [articles/addy-osmani/which-claude-model-should-you-build-with.md](articles/addy-osmani/which-claude-model-should-you-build-with.md) |
 
@@ -26,6 +28,7 @@ Kho kiến thức chắt lọc từ các bài viết của chuyên gia về sử
 
 | Bài viết | Loại | Áp dụng cho | Link file |
 |---|---|---|---|
+| A Complete Guide To AGENTS.md | pattern | greenfield, brownfield, solo, team | [articles/matt-pocock/a-complete-guide-to-agents-md.md](articles/matt-pocock/a-complete-guide-to-agents-md.md) |
 | Agentic Autonomy Levels | pattern | greenfield, brownfield, solo, team | [articles/addy-osmani/agentic-autonomy-levels.md](articles/addy-osmani/agentic-autonomy-levels.md) |
 | Coding for the Future Agentic World | pattern | greenfield, brownfield, solo, team | [articles/addy-osmani/coding-for-the-future-agentic-world.md](articles/addy-osmani/coding-for-the-future-agentic-world.md) |
 | HackerTube | pattern | greenfield, solo | [articles/andrej-karpathy/hackertube.md](articles/andrej-karpathy/hackertube.md) |
@@ -91,6 +94,7 @@ Kho kiến thức chắt lọc từ các bài viết của chuyên gia về sử
 - **Karpathy-inspired Claude Code Guidelines (21/11/2026):** file CLAUDE.md của repo multica-ai/andrej-karpathy-skills (trước đây là forrestchang, 234.761 stars) — 4 nguyên tắc hành vi cho coding agent, đúc từ bài đăng trên X của Karpathy; Karpathy không phải tác giả file. Đã đọc toàn văn CLAUDE.md, README.md, EXAMPLES.md, SKILL.md; bài đăng X gốc không mở trực tiếp được nên trích dẫn lấy từ README.
 - **"Sequoia Ascent 2026 summary" (21/11/2026):** chắt lọc từ toàn văn bài gốc trên Bear Blog (tóm tắt 12 mục + transcript đã làm sạch, 616 dòng, không có hình/diagram). Lưu ý: phần tóm tắt gốc do Codex 5.5 tạo từ transcript talk, tác giả đã đọc và duyệt; các số liệu và ví dụ trong note đã đối chiếu với transcript kèm theo.
 - **"HackerTube" và "Software 2.0" (21/11/2026):** "HackerTube" (31/10/2026) chắt lọc từ toàn văn bài gốc trên Bear Blog; hình duy nhất trong bài (screenshot trang chủ hackertube.org, 1200×680) đã tải về `assets/hackertube/fig-a-hackertube-homepage.webp`, đọc nội dung trực tiếp và nhúng vào note. "Software 2.0" (11/11/2017) chắt lọc từ toàn văn bài gốc trên Medium đã đọc đầy đủ; bài thực ra có 4 hình (không phải 3 như ghi ban đầu) và cả 4 đã đọc nội dung và nhúng vào note ngày 21/11/2026 — ảnh code minh hoạ 1.0, sơ đồ mạng neural với trọng số, sơ đồ "Program space", ảnh chụp tweet "Gradient descent can write code better than you". Trang Medium trực tiếp bị Cloudflare chặn nên hình được lấy qua bản lưu Wayback Machine (snapshot 24/12/2021), tải từ CDN gốc miro.medium.com.
+- **Pilot Matt Pocock 2026-11-21 (3 bài):** "Skills for Real Engineers" (repo mattpocock/skills — README đọc toàn văn, 27 skill, 4 failure mode; 329.398 stars, 27.677 forks, MIT, commit gần nhất 19/11/2026, kiểm tra qua GitHub API), "Cursor Rules for Better AI Development" (23/04/2025, totaltypescript.com — bài ngắn, nội dung thực chất là ruleset ZIP tải về, đã đọc toàn văn cả 14 file rules, 401 dòng), "A Complete Guide To AGENTS.md" (18/01/2026, aihero.dev — đọc toàn văn, 291 dòng). Cả 3 bài đều không có hình/diagram mang kiến thức nên không có ảnh nhúng: README skills chỉ có banner "Skills" trang trí, bài Cursor Rules chỉ có chữ ký tác giả (SVG), bài AGENTS.md không có hình. Các ứng viên đọc sau: podcast "AI Skills with Matt Pocock" trên Pragmatic Engineer (17–18/09/2026 — strategic coding, day shift/night shift, smart zone, wayfinder; có transcript trên newsletter.pragmaticengineer.com, chưa nghe/đọc), "Getting Started With Ralph" và "11 Tips For AI Coding With Ralph Wiggum" (aihero.dev — Ralph Wiggum loop, agent chạy tự động dài hạn), "An Introduction To Plan Mode" và "The /improve-codebase-architecture Skill" (aihero.dev), "What Is An LLM?" (aihero.dev — giới thiệu cơ bản). Bài X của tác giả chưa đọc (x.com bị chặn, cần mirror). Các bài TypeScript thuần túy trên totaltypescript.com đã loại (không gắn trực tiếp với làm việc cùng AI), trừ "Should You Declare Return Types?" (rule return type vì "help future AI assistants understand" — đã đưa vào note Cursor Rules vì cùng ruleset, không chắt lọc riêng).
 
 ## Ghi chú tra cứu
 
