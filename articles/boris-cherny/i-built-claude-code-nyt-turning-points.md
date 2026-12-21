@@ -1,7 +1,7 @@
 ---
 title: "I Built Claude Code. Here's Where I Think A.I. Is Headed."
 author: "Boris Cherny"
-source_url: "https://www.nytimes.com/2026/12/09/opinion/boris-cherny-claude-code-ai.html"
+source_url: "https://www.nytimes.com/2026/12/09/special-series/boris-cherny-future-claude.html"
 date_read: 2026-12-21
 topic: phan-doan-con-nguoi
 source: boris-cherny
@@ -46,11 +46,11 @@ Nhận xét thêm: đọc cạnh các note Boris đã có, essay này là tầng
 
 - Đây là essay quan điểm cho độc giả đại chúng trong series Turning Points, không phải bài kỹ thuật: không có số liệu vận hành, không cơ chế, không bằng chứng kiểm chứng được cho các tuyên bố trung tâm ("as good of a programmer as I was", đội hàng nghìn Claude, việc vài tháng xong trong vài ngày). Các note Boris khác trong kho (Odd Lots, Sequoia, Acquired Unplugged) mới là nơi có chi tiết và số liệu đối chiếu được.
 - Tác giả là creator của Claude Code và head of core apps tại Anthropic (theo dòng giới thiệu cuối bài) — người có lợi ích trực tiếp trong câu chuyện lạc quan về agent; essay tự nó thừa nhận rủi ro nhưng trọng lượng dành cho upside lớn hơn hẳn, và không có tiếng nói đối lập trong bài.
-- Bài gốc NYT sau paywall; note chắt lọc từ mirror toàn văn dnyuz.com (đọc 21/12/2026), URL gốc NYT trong frontmatter chưa xác minh trực tiếp được. Số liệu Pew Research (02/2026) và các mốc cá nhân lấy theo lời tác giả/mirror, không đối chiếu nguồn độc lập.
+- Bài gốc NYT sau paywall; note chắt lọc từ mirror toàn văn dnyuz.com (đọc 21/12/2026). URL gốc NYT xác minh qua nguồn thứ cấp ghi rõ URL kèm highlights khớp nội dung essay; chưa mở trực tiếp được trang NYT. Số liệu Pew Research (02/2026) và các mốc cá nhân lấy theo lời tác giả/mirror, không đối chiếu nguồn độc lập.
 - Ẩn dụ Gutenberg là khung diễn giải, không phải dự báo có cơ sở đo lường: so sánh 50 năm máy in với 18 tháng LLM gợi ý tốc độ, nhưng không nói gì về phân phối lợi ích, độ trễ thể chế hay khác biệt giữa khuếch tán literacy và khuếch tán năng lực tạo software.
 - Essay không có hình minh họa mang kiến thức trong bản mirror đã đọc; nếu bản NYT gốc có ảnh/đồ họa, note này không ghi lại.
 
 ## 5. Nguồn
 
-- Boris Cherny, "I Built Claude Code. Here's Where I Think A.I. Is Headed.", New York Times, series Turning Points, 09/12/2026. Bài gốc sau paywall, URL chưa xác minh trực tiếp; đọc toàn văn qua mirror: https://dnyuz.com/2026/12/09/i-built-claude-code-heres-where-i-think-a-i-is-headed/ (21/12/2026).
+- Boris Cherny, "I Built Claude Code. Here's Where I Think A.I. Is Headed.", New York Times, series Turning Points, 09/12/2026: https://www.nytimes.com/2026/12/09/special-series/boris-cherny-future-claude.html (sau paywall). Đọc toàn văn qua mirror: https://dnyuz.com/2026/12/09/i-built-claude-code-heres-where-i-think-a-i-is-headed/ (21/12/2026).
 - Số liệu bối cảnh trong bài: Pew Research, nghiên cứu tháng 02/2026 — hơn một nửa người Mỹ dùng AI chatbot, khoảng 1 trong 4 dùng hằng ngày (theo bài viết).
