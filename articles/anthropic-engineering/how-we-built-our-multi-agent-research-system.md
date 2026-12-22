@@ -1,7 +1,7 @@
 ---
 title: "How we built our multi-agent research system"
 author: "Anthropic Engineering"
-source_url: "https://www.anthropic.com/engineering/multi-agent-research-system"
+source_url: "https://www.anthropic.com/research/multi-agent-research-system"
 date_read: 2026-12-02
 topic: loop-va-dieu-phoi
 source: anthropic-engineering
@@ -92,6 +92,6 @@ Multi-agent có hành vi emergent — thay đổi nhỏ ở lead agent có thể
 
 ## 5. Nguồn
 
-- Bài gốc: https://www.anthropic.com/engineering/multi-agent-research-system — đăng 13/06/2025, cập nhật 09/10/2026. Đọc toàn văn ngày 02/12/2026 (227 dòng, gồm các mục Benefits, Architecture overview, Prompt engineering, Effective evaluation, Production reliability, Conclusion và Appendix).
+- Bài gốc: https://www.anthropic.com/research/multi-agent-research-system — đăng 13/06/2025, cập nhật 09/10/2026. Đọc toàn văn ngày 02/12/2026 (227 dòng, gồm các mục Benefits, Architecture overview, Prompt engineering, Effective evaluation, Production reliability, Conclusion và Appendix).
 - Bài đăng Facebook của Hỏi Dân IT Official (28/11/2026) giới thiệu bài này — các con số trong bài đăng đã đối chiếu với bài gốc và đều khớp (90,2%; 80%/95% phương sai; 3–5 subagent song song, mỗi subagent 3+ tool cùng lúc, giảm tới 90% thời gian; chi phí token gấp ~15 lần chat thường).
 - Bài liên quan cùng chủ đề trong kho: "Loops and Graphs: how to stop babysitting agents and only approve the last step" (Hanako — approve bước cuối thay vì babysit từng bước), "Architecting and Testing Controllable Agents" (Lance Martin — LangGraph ràng buộc control flow để agent tự sửa sai một cách có kiểm soát), "Skills for Real Engineers" (Matt Pocock — flow grill → spec → tickets → implement → code-review → retro).

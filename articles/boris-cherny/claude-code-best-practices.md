@@ -1,7 +1,7 @@
 ---
 title: "Claude Code: Best practices for agentic coding"
 author: "Boris Cherny"
-source_url: "https://www.anthropic.com/engineering/claude-code-best-practices"
+source_url: "https://code.claude.com/docs/en/best-practices"
 date_read: 2026-11-27
 topic: agent-skills
 source: boris-cherny
@@ -70,7 +70,7 @@ Nhận xét thêm: khung deterministic/non-deterministic ở mục 1 chính là 
 
 ## 5. Nguồn
 
-- Trang gốc (bản living-docs, đọc toàn văn 27/11/2026, 578 dòng): https://www.anthropic.com/engineering/claude-code-best-practices — trang ghi cập nhật 25/11/2026. Toàn văn đã fetch lưu tại `sources/claude-code-best-practices-2026-11-27.txt`.
+- Trang gốc (bản living-docs, đọc toàn văn 27/11/2026, 578 dòng): https://code.claude.com/docs/en/best-practices — trang ghi cập nhật 25/11/2026. Toàn văn đã fetch lưu tại `sources/claude-code-best-practices-2026-11-27.txt`.
 - Bài gốc cùng URL: "Claude Code: Best practices for agentic coding" của Boris Cherny và Anthropic Engineering Team, đăng 18/04/2025 — bản này đã bị viết lại toàn bộ thành docs hiện tại; note này chắt lọc bản hiện tại, không phải bản 2025.
 - Tác giả: Boris Cherny — creator và Head of Claude Code tại Anthropic.
 - Bài liên quan cùng chủ đề trong kho: "Getting Started With Ralph" và "11 Tips For AI Coding With Ralph Wiggum" (Matt Pocock — vòng lặp Ralph vận hành ở tầng người dùng: prompt, PRD, progress file; bài này cho tầng harness bên dưới: hook, deny rule, sandbox, Stop hook), "Loops and Graphs" (Hanako — check phải đánh giá được bằng chương trình; reviewer độc lập), "An Introduction To Plan Mode" (Matt Pocock — brainstorm thành spec rồi build từ session mới), "A Complete Guide To AGENTS.md" (Matt Pocock — file quy tắc của repo, tương ứng với `CLAUDE.md` ở đây), "Skills for Real Engineers" (Matt Pocock — skill là nơi chứa quy trình team).
