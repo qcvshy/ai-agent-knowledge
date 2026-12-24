@@ -1,0 +1,63 @@
+---
+title: "This is how I use Claude Code today"
+author: "Boris Cherny"
+source_url: "https://x.com/bcherny/status/2135821781680509089"
+date_read: 2026-12-24
+topic: loop-va-dieu-phoi
+source: boris-cherny
+type: pattern
+applies_to: [greenfield, brownfield, solo, team]
+tool: [Claude Code]
+status: distilled
+---
+
+# This is how I use Claude Code today
+
+## Tóm tắt
+
+Thread X của Boris Cherny (creator và Head of Claude Code tại Anthropic), đăng 23/12/2026 (19:36 UTC, tức rạng sáng 24/12 giờ Việt Nam), 14 post với 12 tip. Đây là bản cập nhật cách dùng sau một năm kể từ các thread "How I use Claude Code" tháng 01–02/2026 đã có trong kho: gần như bỏ CLI và terminal tabs, chuyển sang Projects trên cloud + auto mode + routines, prompt ở mức cao như giao việc cho đồng nghiệp, và nguyên tắc cuối "hỏi việc tưởng là quá khó". Toàn văn đọc qua mirror threadnavigator; link X gốc xác minh qua fxtwitter API (đúng tác giả bcherny, đúng thời điểm). Thread có 3 hình; 1 hình mang nội dung (file skill "verify") được nhúng dưới đây.
+
+## Ý chính
+
+1. **95% công việc trong Projects, 5% Tag trong Slack, gần như bỏ CLI.** Trước đây tác giả dùng nhiều terminal tab với nhiều checkout của cùng repo, luân phiên giữa chúng để các Claude không bị chặn — nhưng cách đó phân mảnh sự chú ý, tốn thời gian chuyển tab thay vì làm việc. Projects (tạo từ tab Code trong Claude desktop app) là cách viết code ưa thích hiện nay: làm vài Project cùng lúc, giao task lớn (ví dụ trong screenshot: "build a local egress proxy"), Claude tự orchestrate subagent và chỉ nổi lên khi cần giúp; mỗi lần làm được nhiều việc hơn một session đơn nên không phải liên tục gỡ chặn. Ngoài Projects thì dùng Tag trong Slack. Nhiều đồng nghiệp vẫn thích CLI — không có cách nào hợp tất cả.
+2. **Chạy mọi thứ trên cloud.** Hai năm trước điều kỳ diệu của Claude Code là chạy local; dần dần các điểm đau xuất hiện: phải mở laptop, duy trì nhiều checkout local và nhớ dọn git worktree cũ, laptop crash vì quá nhiều tiến trình tsc song song. Khoảng sáu tháng trước tác giả chuyển toàn bộ công việc lên cloud và không quay lại: sau ít setup, hết đau, Claude chạy hàng giờ, hàng ngày, hàng tuần không cần trông. Session local chỉ còn cho việc local-only (debug wifi chậm, dọn ổ cứng).
+3. **Auto mode cho mọi việc.** Auto mode dùng một Claude thứ hai quyết định tool call có được phép hay không, thay cho việc bấm yes liên tục; Claude chạy lâu hơn nhiều mà không cần trông. Miễn phí, có sẵn trong mọi plan; nay khá giỏi cho phép đúng những lệnh bạn sẽ cho phép mà không chặn thừa. Nó thông minh dần theo cách dùng: khi chặn nhầm, chạy `/permissions` để cho phép lần này hoặc mọi lần sau.
+4. **Cho Claude cách tự kiểm tra công việc — tip duy nhất còn nguyên giá trị như một năm trước.** Claude cần test được end-to-end: iOS simulator trong Claude Desktop app, Claude Chrome extension để click quanh website, hoặc cách dựng Docker container chạy service. Kết quả tốt hơn hẳn khi Claude tự verify được: tự phát hiện bug, test edge case, sửa bất nhất thị giác. Cách làm tốt nhất: tạo skill tên "verify" chứa hướng dẫn, đặt trong thư mục `.claude/skills/` liên quan; có thể có nhiều skill verify trong codebase, lồng nhau cũng được, Claude tự biết lấy cái đúng. Hình đính kèm thread là file verify skill của chính CLI (xem hình dưới): build bằng `bun run build`, dùng workflow tìm edge case và cố phá thay đổi của mình (input lẻ hoặc khổng lồ, Escape giữa chừng, cùng một thứ hai lần, `--resume`, `-p`, flag tắt), rồi báo đã chạy gì và nó hiện gì; không build/start được thì đưa lỗi.
+5. **Dùng routines rất nhiều.** Routines là cách Claude làm việc theo lịch mà không cần check-in. Tác giả dùng cho hàng loạt việc bảo trì hằng tuần: xóa dead code, fuzzing app tìm crash, inline các experiment đã ship, sửa flaky tests, tối ưu tốc độ CI, giảm bundle size, giữ docs cập nhật. Bắt đầu routine chỉ cần hỏi Claude hoặc Tag; không cần trau chuốt prompt hoàn hảo — Claude sẽ hiểu ý.
+6. **Nói điều mình muốn, nhưng không quá prescriptive.** Model cũ phải chỉ từng bước và giám sát kỹ, không thì nó không làm đúng ý. Nay chỉ cần prompt mức cao như giao cho đồng nghiệp. Ví dụ sửa flaky tests — prompt xấu: "audit every unit test in tests/unit/ and run them 5 times to find flaky tests. record results in results.txt. then start a new agent to check each result. then give me the list so I can confirm and tell you which tests to fix." Prompt tốt: "fix the root causes for all our flakies. use the data from ci to find flakes. be exhaustive. do it weekly."
+7. **Cho Claude tools và MCP của mình.** Khi Claude quyết định sai hoặc không thấy bức tranh lớn, thường vì thiếu context; mỗi lần như vậy hỏi: context nào Claude cần để làm tốt hơn? Dần dần tác giả có vài MCP mà Claude Code truy cập được trong mọi session: GitHub, Datadog, Slack, BigQuery, Google Docs và vài cái nữa — đúng bộ tool dùng ở chỗ làm, nên Claude thấy cùng context như mình.
+8. **Ghi nguyên tắc sản phẩm, nguyên tắc thiết kế và threat model vào code.** Tác giả đang thử đặt trong repo: `docs/PRODUCT.md`, `docs/DESIGN.md`, `docs/SECURITY.md`. Đây là cách chia sẻ nguyên tắc giữa thành viên team và Claude, để model làm theo cách của team thay vì cách nó tự giả định sản phẩm nên hoạt động. Threat model đặc biệt hữu ích: không có nó, Claude có thể giả định điều tệ nhất và quá bảo thủ; ghi rõ điều mình quan tâm về bảo mật thì Claude quyết định tốt hơn hẳn.
+9. **Tự động hóa code review, stewarding và approvals.** Tại Anthropic, phần lớn code review, stewarding (sửa test/build và giải quyết review comment để PR land được) và phê duyệt PR do Claude làm. Không chỉ giảm gánh review cho người mà — hơi bất ngờ — còn cải thiện độ tin cậy và chất lượng, vì review của Claude kỹ hơn của người. Chọn được effort level, hoặc chạy trong session bằng `/code-review medium`; effort low cho review rẻ và nhanh. Tác giả chạy mọi review trong CI, người khác thích chạy trong Code session.
+10. **Dùng Claude tối ưu mọi thứ.** Từ Opus 4.8, Claude rất giỏi optimization: tăng tốc CI, giảm bundle size, cải thiện hiệu năng sản phẩm. Đặc biệt quan trọng khi kết hợp với tip 4 để Claude profile và test end-to-end. Ví dụ prompt: "optimize 90th percentile ci time to be <5 mins, and keep tuning it weekly"; "make it so when I click the blue button the page loads in <500ms. keep iterating and testing till you hit that".
+11. **Xin video và artifact giải thích.** Khi làm trong codebase mới hoặc Claude build hệ thống phức tạp, tác giả thích artifact tương tác và video để hiểu mức cao; Claude tạo chúng rất giỏi, cảm giác như pair với ai đó trước bảng trắng, hỏi follow-up về tradeoff, quyết định chính, hệ thống lõi. Thường đính các artifact này vào code review và chia sẻ với đồng nghiệp để thảo luận thiết kế kỹ thuật.
+12. **Hỏi việc tưởng là quá khó — tip cuối và là chỗ mọi người sai nhiều nhất.** Nhiều người dùng LLM như cách họ bắt đầu, nhưng Claude thông minh hơn mỗi vài tháng khi model mới ra; việc giao được cho Opus 5.6 khác hẳn task nhỏ Opus 4 làm được. Lần prompt tới, hãy hỏi phiên bản lớn hơn của điều mình muốn: thay vì sửa một test, bảo nó sửa mọi test và giữ chúng đã sửa; thay vì sửa một bug, bảo nó theo dõi hàng đợi feedback, sửa và verify từng bug; thay vì build một phần nhỏ của hệ thống, bảo nó thiết kế và build toàn bộ, giữ mình trong vòng lặp ở các quyết định kiến trúc chính. Nếu Claude chưa làm được, thử lại sau một–hai tháng.
+
+![Screenshot terminal: cat .claude/skills/verify/SKILL.md — skill "verify" của Claude Code CLI: build bằng bun run build, dùng workflow tìm edge case và cố phá thay đổi, báo đã chạy gì và kết quả](figures/this-is-how-i-use-claude-code-today-fig-a.webp)
+
+*Hình (bản gốc của tác giả): file `.claude/skills/verify/SKILL.md` cho CLI — description "Check a change to the Claude Code CLI by running the built CLI and trying to break it. Use before shipping any change to what the CLI does, but not for docs or tests alone.", chạy mọi thứ từ apps/cli, ba bước build → phá → báo cáo.*
+
+Nhận xét thêm: Đặt cạnh note "How I use Claude Code" (thread tháng 01–02/2026) trong kho, thread này cho thấy một năm dịch chuyển rõ: từ 5 session song song + worktree + plan mode mặc định sang Projects/cloud/auto mode và prompt mức cao không prescriptive; thứ không đổi là verify loop (tip 4, tự nhận là tip duy nhất còn nguyên giá trị) và tinh thần giao việc lớn dần theo năng lực model (nối với "Tech Credit" — hoãn việc chờ model mạnh hơn — và "software singularity" — articulating thay coding). docs/PRODUCT.md/DESIGN.md/SECURITY.md là dạng cụ thể của việc đưa nguyên tắc vào repo thay vì nhồi vào prompt từng lần.
+
+## Áp dụng thế nào
+
+1. **Giảm số bề mặt phải trông.** Nếu đang luân phiên nhiều terminal tab/checkout để gỡ chặn agent, thử giao task lớn cho ít session/Project hơn để agent tự orchestrate subagent và chỉ nổi lên khi cần; đo bằng thời gian chuyển ngữ cảnh tiết kiệm được.
+2. **Đưa việc dài lên cloud khi có thể.** Việc chạy hàng giờ/ngày không nên phụ thuộc laptop mở, worktree local hay tài nguyên máy; giữ local cho việc local-only thật sự.
+3. **Bật auto mode và dạy nó qua `/permissions`.** Thay bấm yes thủ công bằng classifier, và mỗi lần chặn nhầm thì cho phép có chủ đích (lần này hoặc mọi lần) để hệ thống học dần — kèm review tự động và test để bù rủi ro.
+4. **Viết skill "verify" cho từng bề mặt.** Mỗi repo/khu vực một skill verify trong `.claude/skills/` (lồng nhau được): cách build, cách chạy end-to-end, cách cố phá thay đổi (edge case, input cực đoan, hủy giữa chừng, lặp lại, flag tắt), và yêu cầu báo cáo đã chạy gì/hiện gì. Đây là tip tác giả giữ nguyên sau một năm — ưu tiên làm trước.
+5. **Lập routines bảo trì hằng tuần.** Dead code, flaky tests, docs lỗi thời, bundle size, tốc độ CI: giao theo lịch bằng prompt ngắn, không cần trau chuốt; rà kết quả theo chu kỳ thay vì tự nhớ làm.
+6. **Prompt mức cao, mục tiêu + tiêu chuẩn, không kê từng bước.** Viết như giao cho đồng nghiệp: kết quả muốn, nguồn dữ liệu để tìm vấn đề, mức exhaustive, nhịp lặp lại ("do it weekly"). Chỉ prescriptive khi model thật sự cần ràng buộc cứng.
+7. **Cấp context qua MCP và nguyên tắc trong repo.** Nối các hệ thống team thật sự dùng (GitHub, observability, chat, dữ liệu, docs) để agent thấy cùng context; ghi `docs/PRODUCT.md`, `docs/DESIGN.md`, `docs/SECURITY.md` (kèm threat model) để quyết định của agent theo nguyên tắc của team, nhất là tránh bảo thủ thừa về bảo mật.
+8. **Tự động hóa review/stewarding/approval có effort level.** Chạy review trong CI hoặc session với effort phù hợp (low cho nhanh/rẻ), để người tập trung quyết định kiến trúc thay vì sửa test và comment cơ học.
+9. **Giao việc tối ưu kèm vòng đo.** Prompt optimization luôn kèm metric và ngưỡng ("p90 CI < 5 phút", "trang < 500ms") và yêu cầu iterate + test tới khi đạt, lặp lại hằng tuần; không có verify end-to-end thì không giao tối ưu.
+10. **Hỏi phiên bản lớn hơn, và thử lại sau 1–2 tháng.** Mỗi lần giao việc, nâng quy mô một nấc (một test → mọi test và giữ đã sửa; một bug → theo dõi cả hàng đợi feedback; một phần hệ thống → toàn bộ hệ thống với mình giữ quyết định kiến trúc). Việc model chưa làm được hôm nay ghi lại để thử lại khi model mới ra.
+
+## Giới hạn
+
+- Toàn văn đọc qua mirror threadnavigator (14 post, 12 tip); link X gốc https://x.com/bcherny/status/2135821781680509089 xác minh qua fxtwitter API (tác giả bcherny, đăng 23/12/2026 19:36 UTC). x.com bị chặn mở trực tiếp nên không đối chiếu từng chữ trên trang gốc; mirror có thể thiếu reply/media phụ ngoài thread chính.
+- Đây là cách dùng cá nhân của người tạo Claude Code trong hạ tầng Anthropic (Projects, Tag trong Slack, cloud nội bộ, MCP nội bộ, review tự động toàn công ty); nhiều mục phụ thuộc tính năng/plan và bối cảnh tổ chức, không phải mọi team sao chép nguyên trạng được. Các khẳng định như review của Claude kỹ hơn của người, auto mode "khá giỏi", Opus 4.8 giỏi optimization là đánh giá của tác giả, không có số liệu kèm theo trong thread.
+- Thread có 3 hình: 1 hình mang nội dung đã nhúng (file skill verify). Hai hình còn lại là screenshot minh hoạ đã đọc, không nhúng: giao diện Projects (bảng task "CC Sandboxing" với danh sách thay đổi và panel "Shorten the cloud's default site list", model Opus 5.6) và menu chọn nơi chạy Cloud/Local/Other machines.
+- Tên model và tính năng gắn với thời điểm đăng (Opus 5.6, Projects, Tag, auto mode, routines); setup này tự nó sẽ lỗi thời — chính tác giả mở đầu bằng việc cách dùng đã khác một năm trước.
+
+## Nguồn
+
+- Boris Cherny (@bcherny), thread X "This is how I use Claude Code today", 23/12/2026: https://x.com/bcherny/status/2135821781680509089 (toàn văn đọc qua mirror https://threadnavigator.com/thread/2135821781680509089/ ngày 24/12/2026; link gốc xác minh qua fxtwitter API).
